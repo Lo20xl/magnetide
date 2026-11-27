@@ -7,8 +7,9 @@ Jalankan dari folder ini dengan Python 3.
 
 Sumber dan asumsi
 
-1. Rujukan geometri dan tabel adalah Magnetide Laporan Final v2.1, halaman PDF
-   11–13 dan 25. Lebar elektroda w = 0,040 m, tinggi h = 0,014 m, panjang aktif
+1. Rujukan geometri dan tabel adalah Magnetide Laporan Final v2.1, Bagian III
+   (Geometri dan perakitan) dan Bagian IV (Hasil model v21). Lebar elektroda
+   w = 0,040 m, tinggi h = 0,014 m, panjang aktif
    L = 0,120 m, luas basah satu elektroda hL = 0,00168 m², dan penampang aliran
    wh = 0,00056 m². B = 0,483 T adalah input nominal yang diambil dari laporan.
    Reproduksi ini menganggap B melintang, seragam, dan tegak lurus arah arus.
@@ -51,10 +52,10 @@ Keluaran pada setelan tegangan yang sama
  19,0 V|  3,06 A  |   3,057 A   |    2,451 A      |  59,06 mN   |  105,47 Pa
  20,6 V|  3,19 A  |   3,194 A   |    2,550 A      |  61,71 mN   |  110,20 Pa
 
-Menggunakan tepat 2,30 A dan 3,06 A sebagaimana dibulatkan di PDF, didapat
-44,436 mN dan 59,119 mN serta 79,35 Pa dan 105,57 Pa. Karena itu teks laporan
-dapat menggunakan sekitar 79 dan 106 Pa pada arus tabel. Nilai 21 Pa dalam
-spesifikasi lama tidak mengikuti F/A dari geometri dan gaya yang sama.
+Laporan menampilkan 79,3 dan 105,5 Pa pada 12 dan 19 V setelah menghitung
+F/A dari arus solusi yang belum dibulatkan. Hitung daya dengan arus solusi
+yang sama. Nilai 21 Pa dalam spesifikasi lama memakai dasar yang tidak
+sesuai dengan F/A untuk geometri dan gaya tersebut.
 
 Hubungan model dengan pengujian
 
