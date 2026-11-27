@@ -2,6 +2,9 @@
 **Benchtop MHD conduction drive unit** · one core, swappable housings (pump / thruster)
 Prepared for the school report · 19 Oct 2026
 
+Archived screening concept. See the [v21 specification](V21-FINAL-SPEC.md)
+and [evidence status](VALIDATION.md) for the later report design and test plan.
+
 ---
 
 ## 0. What this document decides
@@ -210,7 +213,8 @@ Identical hardware to Lane A, run at the 12 V rail (1.91 A, 23 W): **Q ≈ 52 ml
 2. **V–I curve.** Sweep 0 → 3 A, record V_el. Extract E_chem and R_ch. Validates or kills the Delannoy fit at our geometry, and is the best available evidence on bubble behaviour.
 3. **Flow rate.** Timed collection into a measuring cylinder, 3 repeats at 1.15 A and at the rail. Cross-check with dye video at 120 fps.
 4. **Conductivity.** Measure σ of the 5 % brine at operating temperature. Q ∝ σ^0.5, so a 20 % error in σ is a 10 % error in Q.
-5. **Electrode condition.** Photograph the graphite plates before/after 30 min at the rail; film growth or pitting invalidates R_ch over long runs.
+5. **Electrode condition.** Document the electrodes before and after an
+   approved trial. Log the time, operating point and any surface changes.
 
 ---
 

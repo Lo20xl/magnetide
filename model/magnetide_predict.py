@@ -27,15 +27,16 @@ def gap_field(l_m_mm, g_mm):
     return K_YOKE * 2 * BR * (l_m_mm / 1e3) / (2 * (l_m_mm / 1e3) + 1.05 * (g_mm / 1e3))
 
 
-def state(I, wall, n_st, k):
+def state(I, wall, n_st, k, *, exponent=1.0):
     """Everything at a given current. Lengths mm."""
     h, w = H_MM / 1e3, W_MM / 1e3
     l_el, l_drv = L_EL / 1e3, min(n_st * TILE_L, L_EL) / 1e3
     g = H_MM + 2 * wall
     B = gap_field(k * TILE_T, g)
     j = I / (h * l_el)
-    th = 1.0 - math.exp(-THETA_K * (j / 10.0))
-    se = SIGMA0 * (1.0 - th)
+    liquid_fraction = math.exp(-THETA_K * (j / 10.0))
+    th = 1.0 - liquid_fraction
+    se = SIGMA0 * liquid_fraction ** exponent
     R = w / (se * h * l_el)
     V_el = E_CHEM + I * R
     F = I * B * w * (l_drv / l_el)                 # Lorentz force, N
@@ -46,16 +47,16 @@ def state(I, wall, n_st, k):
                 n_tile=2 * n_st * 2 * k, cov=100 * l_drv / l_el)
 
 
-def at_rail(wall, n_st, k, rail=V_RAIL):
+def at_rail(wall, n_st, k, rail=V_RAIL, *, exponent=1.0):
     """Current that the rail actually delivers (bisection on V_el(I) = rail)."""
     lo, hi = 0.0, 8.0
     for _ in range(80):
         mid = 0.5 * (lo + hi)
-        if state(mid, wall, n_st, k)['V'] < rail:
+        if state(mid, wall, n_st, k, exponent=exponent)['V'] < rail:
             lo = mid
         else:
             hi = mid
-    return state(lo, wall, n_st, k)
+    return state(lo, wall, n_st, k, exponent=exponent)
 
 
 def line(tag, r):
@@ -95,29 +96,11 @@ def main():
     print("\n" + "=" * 118)
     print("BUBBLE-LAW SENSITIVITY at the rail-limited recommended point")
     print("=" * 118)
-    r = at_rail(1.5, 6, 2)
-    def rail_current(exp):
-        lo, hi = 0.0, 8.0
-        for _ in range(80):
-            mid = 0.5 * (lo + hi)
-            j = mid / (H_MM / 1e3 * L_EL / 1e3)
-            th = 1.0 - math.exp(-THETA_K * (j / 10.0))
-            se = SIGMA0 * (1.0 - th) ** exp
-            R = (W_MM / 1e3) / (se * H_MM / 1e3 * L_EL / 1e3)
-            if E_CHEM + mid * R < V_RAIL:
-                lo = mid
-            else:
-                hi = mid
-        j = lo / (H_MM / 1e3 * L_EL / 1e3)
-        th = 1.0 - math.exp(-THETA_K * (j / 10.0))
-        return lo, th, SIGMA0 * (1 - th) ** exp
-
-    for name, exp in (("linear", 1.0), ("Bruggeman", 1.5)):
-        I, th, se = rail_current(exp)
-        rr = state(I, 1.5, 6, 2)
+    for name, exponent in (("linear", 1.0), ("Bruggeman", 1.5)):
+        rr = at_rail(1.5, 6, 2, exponent=exponent)
         print("  %-10s sigma_eff=%.2f S/m  theta=%.2f  rail current=%4.2f A  "
               "v=%5.2f cm/s  Q=%5.2f ml/s  Q/W=%5.2f"
-              % (name, se, th, I, rr['v'], rr['Q'], rr['flowW']))
+              % (name, rr['se'], rr['th'], rr['I'], rr['v'], rr['Q'], rr['flowW']))
 
 
 if __name__ == "__main__":

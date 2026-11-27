@@ -1,0 +1,74 @@
+MAGNETIDE v21 / REPRODUKSI MODEL ARUS DC LARUTAN NaCl
+
+Jalankan dari folder ini dengan Python 3.
+
+    python v21_reconstruction.py
+    python -m unittest -v test_v21_reconstruction.py
+
+Sumber dan asumsi
+
+1. Rujukan geometri dan tabel adalah Magnetide Laporan Final v2.1, halaman PDF
+   11–13 dan 25. Lebar elektroda w = 0,040 m, tinggi h = 0,014 m, panjang aktif
+   L = 0,120 m, luas basah satu elektroda hL = 0,00168 m², dan penampang aliran
+   wh = 0,00056 m². B = 0,483 T adalah input nominal yang diambil dari laporan.
+   Reproduksi ini menganggap B melintang, seragam, dan tegak lurus arah arus.
+   Perhitungan medan 775 titik, efek yoke, dan nilai aktual memerlukan bukti
+   tersendiri, termasuk peta Hall dengan komponen B bertanda dan lokasi ukur.
+2. Rumus listrik mengikuti jejak model lama pada model/magnetide_predict.py,
+   dengan geometri v21 dan konduktivitas nominal 13,2 S/m untuk larutan NaCl
+   sekitar 100 g/L pada 25 °C dari docs/V21-FINAL-SPEC.md. Versi repositori
+   yang dirujuk adalah d1fb9be111d18d8fc9ff24eabfa30083847b43d1 di
+   https://github.com/Lo20xl/magnetide . Data kalibrasi grafit belum tersedia.
+3. J = I/(hL), theta = 1 - exp(-kJ), k = 0,0006 m²/A (setara dengan 0,006
+   per mA/cm²). Theta adalah parameter koreksi konduktivitas. Perhitungan
+   memakai sigma_efektif = 13,2 * (1 - theta)^n, R = w/(sigma_efektif*hL),
+   serta V_sel = 2,57 V + I*R. Nilai 2,57 V adalah asumsi warisan, bukan
+   konstanta elektrokimia grafit atau ambang fisik pembentukan gelembung.
+   Kondisi suhu, konduktivitas, dan produk elektrolisis aktual belum diukur.
+4. n=1 merekonstruksi model campuran linear lama. n=1,5 adalah pembanding
+   Bruggeman memakai parameter theta yang sama. Alternatif itu menghasilkan
+   hambatan lebih tinggi pada I yang sama, dan arus lebih rendah pada V_sel
+   yang sama. Keduanya perlu data pengukuran. Theta bergantung pada J. Pada
+   2,30 A nilainya sekitar 0,560, dan pada 3,06 A sekitar 0,665. Kedua angka
+   adalah keluaran koreksi empiris, bukan fraksi gas yang diukur.
+5. Biseksi mencari I untuk tegangan DC di terminal sel. Tegangan adaptor,
+   jatuh tegangan kabel dan shunt, PWM, pemanasan lokal, serta batas arus
+   tidak dimodelkan. Hasil 20,6 V diterbitkan sebagai skenario sensitivitas
+   historis di luar rentang operasi laporan 12/19 V. Modul INA219 dapat
+   mengukur sampai ±320 mV pada konfigurasi PGA tertentu. Dengan shunt nominal
+   0,10 ohm, 3,2 A adalah batas skala nominal, sedangkan 3,06 A membuang sekitar
+   0,94 W per shunt seri. Keduanya memerlukan pengecekan rating dan margin.
+   Batas pengukuran ini terpisah dari proteksi arus puncak.
+6. F = IBw adalah besar gaya Lorentz ideal pada fluida. F/(wh) adalah tekanan
+   ideal pada debit nol. Model menghitung daya sel V_sel*I dan estimasi panas
+   Joule dalam larutan I²R. Model ini belum menentukan debit, gaya dorong
+   bersih, efisiensi, suhu lokal, pajanan gas, atau konfigurasi pengujian.
+
+Keluaran pada setelan tegangan yang sama
+
+ V_sel | Arus PDF | Arus linear | Arus alternatif | Gaya linear | Head linear
+ 12,0 V|  2,30 A  |   2,300 A   |    1,895 A      |  44,43 mN   |   79,34 Pa
+ 19,0 V|  3,06 A  |   3,057 A   |    2,451 A      |  59,06 mN   |  105,47 Pa
+ 20,6 V|  3,19 A  |   3,194 A   |    2,550 A      |  61,71 mN   |  110,20 Pa
+
+Menggunakan tepat 2,30 A dan 3,06 A sebagaimana dibulatkan di PDF, didapat
+44,436 mN dan 59,119 mN serta 79,35 Pa dan 105,57 Pa. Karena itu teks laporan
+dapat menggunakan sekitar 79 dan 106 Pa pada arus tabel. Nilai 21 Pa dalam
+spesifikasi lama tidak mengikuti F/A dari geometri dan gaya yang sama.
+
+Hubungan model dengan pengujian
+
+Untuk memeriksa model, simpan pembacaan konduktivitas, suhu, kurva DC V–I, peta
+Hall, beda tekanan pada berbagai debit, dan pengulangan debit dengan tinggi
+muka air terkontrol. Uji listrik memerlukan penilaian risiko sekolah dan
+pengawasan. Untuk pengukuran efisiensi pompa, gunakan Q*delta_p_bersih/P_masuk
+pada titik operasi yang sama. Q/P dan F/P hanya metrik perbandingan desain.
+
+Pustaka primer dan komponen
+
+  Cébron dkk. (2017), rangkaian elektrokimia/MHD dan dinamometer.
+  https://doi.org/10.1371/journal.pone.0178599
+  Delannoy dkk. (2025), neraca tekanan dan daya pompa.
+  https://doi.org/10.22364/mhd.61.1-2.6
+  Texas Instruments INA219, bagian 6.5, 8.1, dan 8.3.1.1–8.3.1.2.
+  https://www.ti.com/lit/ds/symlink/ina219.pdf

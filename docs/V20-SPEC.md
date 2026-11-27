@@ -1,7 +1,6 @@
 # Magnetide — Project Context for the Report Rewrite (v20)
 
-**Audience:** agent rewriting the Google Doc `Magnetide — Kelas 10.8 Kelompok 1`
-**Doc ID:** `1GB8_LY5ctq8b0HIp9QwlAwimCqW2Gkm5S5XdZq8LAvo` (school Google account)
+**Audience:** readers comparing this archived screening design with the newer v21 baseline.
 **Date:** 20 Oct 2026
 **Status of build:** nothing has been printed yet. Every number below is **modelled**, not measured.
 
@@ -138,37 +137,30 @@ and costs current and chlorine.**
 
 ---
 
-## 6. Safety — chlorine
+## 6. Laboratory safety
 
-Faraday's law gives Cl₂ evolution of 0.66–1.03 mg/s at these currents, against an
-odour threshold of ~0.3 ppm in air. In a small unventilated room that is reachable
-within minutes if the anode sits at the surface.
-
-Required mitigations, and they should appear in the report:
-1. **Anode submerged below the free surface.**
-2. **Ventilate.**
-3. **Cap runs at ~2 minutes.**
-4. Treat the graphite anode as **sacrificial** — accept that it erodes.
-5. Most Cl₂ disproportionates to hypochlorite in solution rather than off-gassing,
-   so the inhalation risk is lower than the Faraday number implies — but it is not
-   zero at high j. State this honestly rather than omitting it.
+This archived design calculation does not establish an exposure level or an
+allowed run duration. A school laboratory risk assessment must address
+electrolysis products, gas exposure and ignition, current and heat, and magnet
+assembly before any energized chloride testing proceeds. See the current
+[v21 specification](V21-FINAL-SPEC.md) and the [NIOSH chlorine guide](https://www.cdc.gov/NIOSH/NPG/npgd0115.html).
 
 ---
 
-## 7. Model validation — the one real measurement
+## 7. Historical electrical estimate
 
-The team measured single-channel saline resistance at **4.4 Ω**, derived from their
-own 4-parallel data (12 V, 10.8 A unballasted; 3.9 Ω ballast per channel, 5.75 A).
+The archived four-parallel-channel note implies about 4.4 Ω per branch under
+equal-branch and nominal-voltage assumptions. See [the derivation and evidence
+limits](VALIDATION.md).
 
-| Design | Model R_ch at σ = 5.0 | vs measurement |
+| Design | Model R_ch at σ = 5.0 | Relative to archived 4.4 Ω equivalent |
 |---|---|---|
 | v19 as-built | **4.93 Ω** | +12% |
 | v20 | **5.23 Ω** | +19% |
 
-The model runs **conservative** — it predicts a higher resistance than reality, so
-it understates flow. **This belongs in the report as evidence the solver is
-trustworthy in the safe direction.** It is the strongest single piece of
-validation the team has, and it comes from their own bench data.
+The comparison concerns an equivalent electrical resistance at an earlier
+configuration. It does not calibrate v21 flow or establish the sign of its
+prediction error.
 
 ---
 
@@ -181,9 +173,8 @@ Lorentz thrust at these operating points is **9–22 mN**. Drag on an 84×100 mm
 | box | 1.2 | 173 mN | 269 mN |
 | teardrop | 0.12 | 17.3 mN | 26.9 mN |
 
-**The box hull does not move. Only a low-Cd teardrop hull moves, and even then
-only marginally.** Do not promise a fast boat. The honest claim is "moves a
-low-drag hull at low speed", and the report should say so.
+These modeled drag examples apply at the stated speeds. Actual motion requires
+matching the boat's net thrust and drag curves or testing the assembled boat.
 
 ---
 

@@ -153,7 +153,7 @@ and the current at the rail is far below the nominal rating.
 | tilability | `w % 10 == 0`, `L % 10 == 0` | 20×10×5 tile must not need cutting |
 | end effect | `L_el / D_h ≥ 3` | 1D assumption invalid below this |
 | budget | magnet cost ≤ limit | priced at marketplace floor price |
-| fuse | `I ≤ 3.2 A` | INA219 shunt measurement ceiling |
+| current measurement screen | `I ≤ 3.2 A` | nominal full scale only with a 0.10 Ω shunt and a 320 mV range. Verify module ratings and provide separate current protection. |
 
 ## What is deliberately not modelled
 

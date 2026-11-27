@@ -1,0 +1,105 @@
+{
+  "assembly": "Magnetide-v21r2j-review.step",
+  "material_overlap_threshold_mm3": 5e-05,
+  "solids": 108,
+  "possible_pairs": 5778,
+  "exact_common_tests_after_bbox_screen": 226,
+  "positive_overlaps_mm3": {},
+  "bore_gauge_common_mm3": 0.0,
+  "steel_cylinder_radii_mm": [
+    1.5,
+    1.7,
+    2.5,
+    3.0,
+    4.5,
+    6.0
+  ],
+  "slot_geometry_electrodes_X_Y_Z_mm": [
+    [
+      124.0,
+      2.0,
+      16.0
+    ],
+    [
+      124.0,
+      2.0,
+      16.0
+    ]
+  ],
+  "magnet_active_span_mm": 120.0,
+  "magnet_face_gap_mm": 17.0,
+  "nominal_peg_probe_common_mm3": {
+    "Bellmouth Y-1 Z-1": 0.2,
+    "Bellmouth Y-1 Z+1": 0.2,
+    "Bellmouth Y+1 Z-1": 0.2,
+    "Bellmouth Y+1 Z+1": 0.2,
+    "Rear_Block Y-1 Z-1": 0.2,
+    "Rear_Block Y-1 Z+1": 0.2,
+    "Rear_Block Y+1 Z-1": 0.2,
+    "Rear_Block Y+1 Z+1": 0.2
+  },
+  "removed_bypass_gauge_common_mm3": 0.0225,
+  "rear_drill_axis_common_mm3": 0.848,
+  "separate_steel_difference_mm3": {
+    "top": 0.0,
+    "bottom": 0.0
+  },
+  "mesh_topology": {
+    "bellmouth.stl": {
+      "facets": 2200,
+      "first_component": 2200,
+      "bad_edges": 0
+    },
+    "cap.stl": {
+      "facets": 28,
+      "first_component": 28,
+      "bad_edges": 0
+    },
+    "rear-block.stl": {
+      "facets": 2064,
+      "first_component": 2064,
+      "bad_edges": 0
+    },
+    "tray-lower.stl": {
+      "facets": 2116,
+      "first_component": 2116,
+      "bad_edges": 0
+    },
+    "tray-upper.stl": {
+      "facets": 3132,
+      "first_component": 3132,
+      "bad_edges": 0
+    }
+  },
+  "terminal_envelope_clearance_to_steel_mm": {
+    "P": 0.3,
+    "N": 0.3
+  },
+  "terminal_envelope_clearance_to_matched_electrode_mm": {
+    "P": 0.0,
+    "N": 0.0
+  },
+  "steel_volumes_mm3": {
+    "Top": 44211.182559,
+    "Bottom": 44328.992283
+  },
+  "checks": {
+    "all_shapes_valid": true,
+    "envelope_150_x_81_x_45": true,
+    "every_pair_has_zero_positive_overlap": true,
+    "clear_central_40_x_14_bore": true,
+    "nominal_magnet_span_120_mm": true,
+    "nominal_magnet_face_gap_17_mm": true,
+    "96_dimensioned_tiles": true,
+    "two_124_x_16_x_2_graphite_plates": true,
+    "actual_inside_and_outside_bend_radii": true,
+    "all_eight_end_pegs_reach_tray": true,
+    "old_open_outlet_route_behind_electrode_is_blocked": true,
+    "old_drill_line_solid_through_rear": true,
+    "five_closed_stl_components": true,
+    "separate_yokes_match_assembly": true,
+    "upward_field_would_drive_plus_x_with_labeled_electrodes": true,
+    "terminal_envelopes_reach_their_respective_graphite_plates": true,
+    "terminal_envelopes_clear_steel": true
+  }
+}

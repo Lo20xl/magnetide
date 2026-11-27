@@ -1,15 +1,15 @@
-"""Magnetide GEOMETRY SWEEP v2 - with cost, tilability and the fuse gate that bites.
+"""Legacy Magnetide geometry sweep with cost, tiling, and measurement screens.
 
 Supersedes magnetide_sweep_geom.py, whose Pareto frontier degenerated to w=40
 because NOTHING cost anything. This version carries the constraints the skill
 demands (lesson 13) and checks them before ranking:
 
   * magnet count is DERIVED: n = n_station * 2 * ceil(w/TILE_W) * k
-  * tiles must be TILABLE:  w % 10 == 0  and  L % 10 == 0
+  * tiles must be TILABLE: w % 10 == 0 and L % 20 == 0
   * budget: n * price <= budget   (price at the marketplace FLOOR, Rp6325)
   * graphite: the electrode plates cost real money, Rp45000 per 120x20 plate
   * rail: 12 V found by BISECTION on V_el(I) = V_rail, never by sweeping I
-  * fuse:  I <= 3.2 A   (INA219 measurement ceiling)
+  * current screen: I <= 3.2 A (nominal INA219 module measurement ceiling)
   * end-effect: L_el / D_h >= 3
 
 The structural result this sweep exists to test:
@@ -31,7 +31,7 @@ import math
 BR, SIGMA0, RHO = 1.45, 5.0, 1025.0
 E_CHEM, K_YOKE, V_DERATE, THETA_K = 2.57, 0.90, 0.80, 0.006
 L_EL, TILE_L, TILE_W, TILE_T = 120.0, 20.0, 10.0, 5.0
-V_RAIL, I_FUSE = 12.0, 3.2
+V_RAIL, I_MEASUREMENT_LIMIT = 12.0, 3.2
 PRICE_TILE = 6325.0        # Tokopedia floor, 20x10x5 N52 block
 PLATE_PRICE = 45000.0      # graphite plate 120x20 mm
 BUDGET = 350000.0          # magnet budget inside the ~Rp700k envelope
@@ -47,7 +47,7 @@ def solve(h, w, n_st, k):
     l_drv = min(n_st * TILE_L, L_EL)
 
     # -- gates that do not need the solve -----------------------------------
-    if w % 10 or L_EL % 10:
+    if w % TILE_W or L_EL % TILE_L:
         return None                                   # not tilable
     if l_drv / L_EL < 0.999:
         return None                                   # coverage < 100% -> resistor
@@ -72,7 +72,7 @@ def solve(h, w, n_st, k):
         else:
             hi = mid
     I = lo
-    if I > I_FUSE:
+    if I > I_MEASUREMENT_LIMIT:
         return None                                   # over the measurement ceiling
     j = I / A
     th = 1.0 - math.exp(-THETA_K * (j / 10.0))
@@ -83,18 +83,19 @@ def solve(h, w, n_st, k):
     v = math.sqrt(F / (RHO * w_m * h_m)) * V_DERATE
     Q = v * w_m * h_m * 1e6
 
-    plates = 2 * n_st                                # one plate per station per side
+    plate_cost = 2 * PLATE_PRICE                      # two continuous plates
     return dict(h=h, w=w, k=k, n_tile=n_tile, l_m=l_m, B=B, I=I, V=V, j=j,
                 th=th, se=se, F=F * 1e3, v=v * 1e2, Q=Q, QW=Q / (V * I),
-                mag=mag_cost, plate=plates * PLATE_PRICE / n_st,
-                cost=mag_cost + 2 * PLATE_PRICE, rank=B * w * h * L_EL,
+                mag=mag_cost, plate=plate_cost,
+                cost=mag_cost + plate_cost, rank=B * w * h * L_EL,
                 Dh=Dh)
 
 
 print("=" * 116)
-print("GEOMETRY SWEEP v2  -  12 V rail, 6 stations, wall %.1f mm, budget Rp%dk"
+print("GEOMETRY SWEEP v2  -  12 V rail, 6 stations, wall %.1f mm, magnet budget Rp%dk"
       % (WALL, BUDGET / 1000))
-print("Gates: tilable w%%10==0 | coverage 100%% | L/Dh>=3 | magnets<=budget | I<=3.2 A")
+print("Gates: width multiple of 10 mm | coverage 100% | L/Dh>=3 | magnets<=budget | I<=3.2 A")
+print("Screening estimates. Rp column = magnets + plates; other costs excluded.")
 print("=" * 116)
 
 rows = []
@@ -130,15 +131,11 @@ if cheap:
           "Q/W=%.2f  Rp%0.0f"
           % (r['h'], r['w'], r['k'], r['B'] * 1e3, r['I'], r['v'], r['Q'], r['QW'], r['cost']))
 
-print("\n--- Best Q at any budget ---")
+print("\n--- Best Q within magnet budget ---")
 if rows:
     r = max(rows, key=lambda x: x['Q'])
     print("%4.0f %4.0f %2d  B=%4.0f mT  I=%.2f A  v=%.2f cm/s  Q=%.2f ml/s  "
           "Q/W=%.2f  Rp%0.0f"
           % (r['h'], r['w'], r['k'], r['B'] * 1e3, r['I'], r['v'], r['Q'], r['QW'], r['cost']))
 
-print("\n--- Baseline for comparison (Lane A: h12 w16 k2, 48 tiles) ---")
-b = solve(12, 16, 6, 2)
-if b:
-    print("     B=%4.0f mT  I=%.2f A  v=%.2f cm/s  Q=%.2f ml/s  Q/W=%.2f  Rp%0.0f"
-          % (b['B'] * 1e3, b['I'], b['v'], b['Q'], b['QW'], b['cost']))
+print("\nBaseline rejected: 16 mm width is not tileable with 10 mm magnet tiles.")

@@ -1,10 +1,8 @@
 # Magnetide v22 — Final Design Spec Sheet
 
-Status: design frozen for build. All performance figures are MODELLED
-predictions (analytic solver + iron-circuit field estimate), not measurements.
-The solver is validated against one bench resistance value only (4.4 Ω measured
-vs 4.93 Ω predicted). Treat every newton below as the number to beat on the
-bench, not the number to print.
+Status: archived v22 design scenario. Performance figures are outputs of an
+analytic solver and iron-circuit field estimate. The historical electrical
+estimate did not validate this geometry. See [evidence status](VALIDATION.md).
 
 ## 1. Geometry (mm)
 
@@ -93,18 +91,18 @@ block (lm 5, 64 tiles): 48.4 mN at Rp554,800 total.
 
 ## 8. Measurement (per Cébron)
 
-1. V–I curve of YOUR graphite/brine/spacing first — gives E_chem and R,
-   collapses half the uncertainty before the pump exists.
+1. Characterize the combined DC response of the complete cell under the
+   school laboratory risk assessment. Estimating ohmic and electrode terms
+   separately requires independent data or explicit assumptions.
 2. Timed volumetric collection = primary Q. Dye video is cross-check only
    (leading edge ≠ mean velocity).
 3. Reservoir levels equal to < 1 mm; current-off control run every session
    (1 mm offset = 9.8 Pa ≈ 20% of the 50 Pa budget).
-4. Thrust on kitchen-scale reaction rig. Three replicates, mean ± SD.
+4. If measuring net thrust, use a calibrated restrained-force setup. Retain
+   three replicates and report mean and standard deviation.
 
 ## 9. Hazards
 
-- Chlorine: ~3.5 mg/s upper bound at 9.6 A (real lower; most → hypochlorite).
-  Anode submerged, ventilated, outdoor, ≤ 2 min runs.
-- 10 A electrics: fused supply, wire gauge to suit, no thin jumpers.
-- N52 assembly at this count pinches hard; chips corrode in brine.
-- Graphite anodes erode — carry spares.
+The school laboratory approval defines whether powered tests can proceed and
+how to manage gases, exposure, ignition, electrical current, heat, and magnet
+handling. See [laboratory safety in the v21 specification](V21-FINAL-SPEC.md#8-hazards).

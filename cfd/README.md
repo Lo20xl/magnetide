@@ -1,7 +1,8 @@
-# CFD — v19 hydraulics validation
+# CFD — v19 hydraulics simulation
 
-An OpenFOAM case that validates the **hydrodynamic** design of the v19 flow
-volume. It does **not** model the magnetohydrodynamics — see the caveats below.
+This OpenFOAM case simulates prescribed flow through the v19 geometry. Its
+pressure and velocity fields are numerical estimates under the stated boundary
+conditions. The simulation omits electromagnetic forcing and electrolysis.
 
 - **Solver:** OpenFOAM v2512 via Docker
 - **Mesh:** snappyHexMesh, 41,622 cells, level-1 surface refinement
