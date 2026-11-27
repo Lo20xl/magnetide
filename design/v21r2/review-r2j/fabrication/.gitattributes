@@ -1,0 +1,3 @@
+*.pdf binary
+*.dxf binary
+*.py -text

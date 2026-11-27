@@ -1,0 +1,117 @@
+{
+  "source": "Fusion MCP, r2j assembly",
+  "stl": {
+    "P01_Tray_Top_Qty1.stl": {
+      "quantity": 1,
+      "triangles": 972,
+      "closed_shells": 1,
+      "bounds_mm": [
+        124,
+        50.7,
+        19.5
+      ],
+      "mesh_volume_mm3": 25763.19
+    },
+    "P02_Tray_Bottom_Qty1.stl": {
+      "quantity": 1,
+      "triangles": 676,
+      "closed_shells": 1,
+      "bounds_mm": [
+        124,
+        50.7,
+        19.5
+      ],
+      "mesh_volume_mm3": 25782.725
+    },
+    "P03_Magnet_Pocket_Cap_Qty2.stl": {
+      "quantity": 2,
+      "triangles": 28,
+      "closed_shells": 1,
+      "bounds_mm": [
+        121.7,
+        42.7,
+        1.0
+      ],
+      "mesh_volume_mm3": 3967.45
+    },
+    "P04_Bellmouth_Inlet_Qty1.stl": {
+      "quantity": 1,
+      "triangles": 4448,
+      "closed_shells": 1,
+      "bounds_mm": [
+        39,
+        50.7,
+        19.4
+      ],
+      "mesh_volume_mm3": 20192.781
+    },
+    "P05_Rear_Outlet_Block_Qty1.stl": {
+      "quantity": 1,
+      "triangles": 624,
+      "closed_shells": 1,
+      "bounds_mm": [
+        39,
+        50.7,
+        6.4
+      ],
+      "mesh_volume_mm3": 7011.45
+    }
+  },
+  "dxf": {
+    "L01_Yoke_Bend_Reference_DO_NOT_CUT.dxf": {
+      "layers": {
+        "CUT": 9,
+        "BEND_WALL": 2,
+        "BEND_LUG": 4,
+        "REF_TERMINAL": 2
+      },
+      "size_mm": [
+        150.0,
+        112.43097
+      ]
+    },
+    "L01_Yoke_Blank_CUT_ONLY_Qty2.dxf": {
+      "layers": {
+        "CUT": 9
+      },
+      "size_mm": [
+        150.0,
+        112.43097
+      ]
+    },
+    "L02_Wall_Bend_Coupon_CUT_ONLY_Qty1.dxf": {
+      "layers": {
+        "CUT": 1
+      },
+      "size_mm": [
+        25.0,
+        45.78584
+      ]
+    },
+    "L03_Lug_Bend_Coupon_CUT_ONLY_Qty1.dxf": {
+      "layers": {
+        "CUT": 1
+      },
+      "size_mm": [
+        25.0,
+        26.92965
+      ]
+    }
+  },
+  "k_wall": 0.44,
+  "k_lug": 0.44,
+  "checksums": {
+    "01 Print STL/P01_Tray_Top_Qty1.stl": "373e724f042ceaa9e4ec0839935e4e8f326318c2cf385c90d591de1cae5ce23d",
+    "01 Print STL/P02_Tray_Bottom_Qty1.stl": "b3be409a63b16302cb3efe3ad6587edb24f5bee2bf9e8ddb5733e6806335a62f",
+    "01 Print STL/P03_Magnet_Pocket_Cap_Qty2.stl": "2561cf8c70ab05c4c652c7cb342f9b811309feb087aa7281e10d2f040a055896",
+    "01 Print STL/P04_Bellmouth_Inlet_Qty1.stl": "059e68201ec1d60692b871643d6ef967ae0a8bf341583c956381e1f2d59b5e7f",
+    "01 Print STL/P05_Rear_Outlet_Block_Qty1.stl": "e4c182b466e79673175609b7ce86fc76e81ecd53a502603c63d75409d50cc782",
+    "02 Laser DXF/Generate_Flat_After_Coupon.py": "f4476ec5a72d68530eaf568124517ca14b6364e6c6c844b582afe035ac771467",
+    "02 Laser DXF/L01_Yoke_Bend_Reference_DO_NOT_CUT.dxf": "37742f9688f7d30a9982d1accf64c628fd164675735d9abd543fd6de2b92d2ee",
+    "02 Laser DXF/L01_Yoke_Blank_CUT_ONLY_Qty2.dxf": "fc62237700710df1e07477128709c91e9f9e25b2fbf78c1c64f929cf8f07be0e",
+    "02 Laser DXF/L02_Wall_Bend_Coupon_CUT_ONLY_Qty1.dxf": "35b07e7ca185c3b8fb044c92ebfad81fe4f9b29d0791caf34f00578f217eebca",
+    "02 Laser DXF/L03_Lug_Bend_Coupon_CUT_ONLY_Qty1.dxf": "ab989bec89c8e8362a577292aedb02fcbf8cca66f11bc5cd5a02cf38e0638b88",
+    "03 Folded STEP Reference/L01_Yoke_Bottom_Folded.step": "6f4d8719ca27d3eaaac76f75ed54572b0ec9404b3d61eb365d9f2cd64499676f",
+    "03 Folded STEP Reference/L01_Yoke_Top_Folded.step": "8b2e7eede25135298291337c04a3b477162aa57ba1f887ad6517cf16c4f66bcb"
+  }
+}

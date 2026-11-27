@@ -23,8 +23,10 @@ The first two commands retain the earlier screening geometry and assumptions.
 yokes as STEP, five STL files, renders, the regeneration scripts, and the
 [geometry checks](design/v21r2/review-r2j/verified_geometry.json).
 The exported assembly passed 17 checks, including the central bore and
-solid interference checks. Fabricator review, the flat pattern, terminal
-hardware, sealing, and bench verification are still pending.
+solid interference checks. The [prototype fabrication pack](design/v21r2/review-r2j/fabrication/)
+has named Fusion STL exports, nominal laser-cut DXFs, two bend coupons and
+shop instructions. The bend tooling, terminal hardware, sealing and physical
+fit still need first-article verification.
 
 The [report figures](docs/figures/) show the field orientation, design
 alternatives, CAD, power and instrumentation, and the test plan.
@@ -35,8 +37,9 @@ alternatives, CAD, power and instrumentation, and the test plan.
 
 A pump that moves saltwater with no moving parts. A DC current is driven across
 a channel between electrodes while a transverse magnetic field crosses it; the
-Lorentz force pushes the fluid. There is no impeller, no shaft, no seal and no
-bearing, so there is nothing to cavitate, leak or wear at the rotating interface.
+Lorentz force pushes the fluid. The pump has no impeller, drive shaft or
+rotating shaft seal. Stationary joints and electrode feedthroughs still
+need seals and leak testing.
 
 The design question this repo answers is **which buildable geometry and operating
 point** to choose — not "what is B in the bore". For that question a closed-form
