@@ -26,6 +26,9 @@ The exported assembly passed 17 checks, including the central bore and
 solid interference checks. Fabricator review, the flat pattern, terminal
 hardware, sealing, and bench verification are still pending.
 
+The [report figures](docs/figures/) show the field orientation, design
+alternatives, CAD, power and instrumentation, and the test plan.
+
 ---
 
 ## What this is
